@@ -25,6 +25,8 @@ const getGradientMatch = (selectedGradient) => {
   return null;
 };
 
+const env = window.__ENV || { TITLE: "PFP Builder", X: "https://x.com/new" };
+
 export function App() {
   const [config, setConfig] = useState(defaultConfig);
   const [activeTab, setActiveTab] = useState("Background");
@@ -249,13 +251,15 @@ export function App() {
 
   return (
     <div className="w-[100vw] min-h-screen bg-[#1a1d29] text-white relative">
-      <button className="absolute top-4 right-4 bg-[#4A90E2] hover:bg-[#357ABD] text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
+      <button
+        onClick={() => window.open(env.X, "_blank")}
+        className="absolute top-4 right-4 bg-[#4A90E2] hover:bg-[#357ABD] text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
         <RiTwitterXFill /> Follow Us
       </button>
       {/* Header */}
       <div className="text-center py-8">
         <h1 className="text-6xl font-bold bg-gradient-to-r from-[#4A90E2] to-[#7B68EE] bg-clip-text text-transparent">
-          PFP Builder
+          {env.TITLE}
         </h1>
       </div>
 
